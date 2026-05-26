@@ -1,0 +1,27 @@
+<div class="tasks-container">
+  <h2 class="page-title">Tasks</h2>
+
+  <!-- Tasks list -->
+  <div class="tasks-list">
+    <a
+      class="task-card"
+      *ngFor="let task of tasksService.tasks()"
+      [routerLink]="['/tasks', task.id]"
+    >
+      <div class="task-main">
+        <div class="task-title">{{ task.title }}</div>
+        <div class="task-desc">{{ task.description }}</div>
+
+        <div class="task-meta">
+          <span>Assignee: {{ task.assignee }}</span>
+          <span>{{ task.createdAt | date }}</span>
+        </div>
+      </div>
+
+      <div class="task-right">
+        <span class="badge" [ngClass]="task.status">{{ task.status }}</span>
+        <span class="priority" [ngClass]="task.priority">{{ task.priority }}</span>
+      </div>
+    </a>
+  </div>
+</div>

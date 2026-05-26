@@ -1,0 +1,27 @@
+.signup-container {
+  width: 300px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+button {
+  background: #1976d2;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.link {
+  text-align: center;
+  color: #1976d2;
+  cursor: pointer;
+}

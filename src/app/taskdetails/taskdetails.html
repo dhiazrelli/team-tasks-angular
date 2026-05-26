@@ -1,0 +1,56 @@
+<div class="task-details">
+  <!-- Header -->
+  <div class="header">
+    <h2>{{ task?.title }}</h2>
+
+    <span class="status" [ngClass]="task?.status">
+      {{ task?.status |  titlecase}}
+    </span>
+  </div>
+
+  <!-- Meta section -->
+  <div class="meta">
+    <div>
+      <label>Created</label>
+      <p>{{ task?.createdAt | date:'mediumDate' }}</p>
+    </div>
+
+    <div>
+      <label>Priority</label>
+      <p class="priority" [ngClass]="task?.priority">
+        {{ task?.priority | titlecase }}
+      </p>
+    </div>
+
+    <div>
+      <label>Assignee</label>
+      <p>{{ task?.assignee }}</p>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="section">
+    <label>Description</label>
+    <p class="description-text">
+      {{ task?.description }}
+    </p>
+  </div>
+
+  <!-- Tags -->
+  <div class="section">
+    <label>Tags</label>
+
+    <div class="tags">
+      <span class="tag" *ngFor="let tag of task?.tags">
+        {{ tag }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="actions">
+    <button class="btn-secondary">Back</button>
+    <button class="btn-primary">Edit Task</button>
+  </div>
+
+</div>
